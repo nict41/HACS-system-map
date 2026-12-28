@@ -96,6 +96,25 @@ outline and a count.
 - **Download as PNG** - exports the whole map, not just the visible part
 - A **visual editor**: every option below is settable by clicking, no YAML
 
+## Requirements
+
+The status bar, discovered hardware and per-add-on resource stats come from
+the Supervisor API, so they need a Supervised or Home Assistant OS install.
+On a Container/Core install those sections fail their fetch individually and
+the rest of the card - the topology, the integration grids, the problem
+joins and the entity finder - carries on working.
+
+## Installation
+
+1. In HACS, open the **⋮** menu (top right) and choose **Custom repositories**.
+2. Add `https://github.com/nict41/HACS-system-map` with type **Dashboard**.
+3. Find **System Map Card** in the list and click **Download**.
+4. Reload your browser, then add a card to any dashboard with
+   `type: custom:system-map-card`.
+
+HACS registers the Lovelace resource automatically, so no manual resource
+step is needed.
+
 ## Configuration
 
 No configuration is required - the card works with an empty config, and
@@ -160,14 +179,6 @@ Off by default on purpose. Add-on logs can contain tokens, credentials and
 other things you would not want rendered onto a dashboard that might be on a
 wall tablet. Turn it on if that's not a concern for your setup.
 
-## Requirements
-
-The status bar, discovered hardware and per-add-on resource stats come from
-the Supervisor API, so they need a Supervised or Home Assistant OS install.
-On a Container/Core install those sections fail their fetch individually and
-the rest of the card - the topology, the integration grids, the problem
-joins and the entity finder - carries on working.
-
 ## Versioning
 
 Releases follow [semantic versioning](https://semver.org/) and are listed in
@@ -190,7 +201,7 @@ checked against `VERSION` and refused if the two disagree.
 ## Development
 
 ```
-node test/system-map-card.test.mjs      # 279 assertions, no dependencies
+node test/system-map-card.test.mjs      # no dependencies
 ```
 
 No build step: the card is evaluated against a stubbed DOM, covering config
@@ -206,40 +217,30 @@ npx playwright install chromium   # or set PLAYWRIGHT_CHROMIUM_PATH
 node tools/screenshot.mjs
 ```
 
-## Install via HACS
+## How it works
 
-1. HACS → the three-dot menu (top right) → **Custom repositories**
-2. Add this repository's URL, category **Dashboard**
-3. Find "System Map Card" in HACS and install it
-4. Add a card to any dashboard with `type: custom:system-map-card`
+Nothing on the map is specific to one installation. Tiers come from the ports
+each add-on publishes, edges from add-on options and logs, and hardware from
+Supervisor, so the map needs no maintenance and survives you moving a dongle.
 
-HACS registers the Lovelace resource automatically - no manual resource
-step needed.
+The entity finder resolves an entity to a node in this order:
 
-## Notes
+1. For a protocol integration such as MQTT, the add-ons that publish that
+   protocol's port, because they are what actually serves the entity.
+2. The integration's own node, if it was placed in one of the tiers.
+3. The entity's config entry in the Integrations grid.
 
-The hardware tier is fully discovered - drives and serial devices from
-Supervisor, and ownership edges derived by finding each device's by-id path
-or mount point in an add-on's own options - so it needs no maintenance and
-survives you moving a dongle.
+It can't point at an entity with no registry entry, or one from a
+YAML-configured platform with no config entry behind it. It says so rather
+than guessing.
 
-What remains hand-maintained is the service / network / remote-access
-layout: node positions, the edges between them, and the "why" text for each
-(`HUB_LAYOUT` / `HUB_EDGES` / `ROLES` in the source), written to reflect one
-specific home lab's DNS and remote-access wiring and its confirmed
-Cloudflare Tunnel routes. If you fork this for your own setup, that's the
-section to rewrite; everything else - the status bar, the problem joins,
-discovered hardware, live status, the entity finder and the auto-generated
-add-on and integration grids - is generic and works against any Home
-Assistant instance without changes.
+## Support
 
-The entity finder resolves an entity to a node in three steps: an optional
-`PLATFORM_TO_NODES` override, for platforms whose real owner is a
-hand-placed node rather than their own integration (an `mqtt` entity is
-served by the Zigbee2MQTT and Mosquitto add-ons, not by the "MQTT" tile);
-then a curated integration node for that domain; then, generically, the
-entity's own config entry in the auto-generated Integrations grid. Because
-that last step always exists, the finder can't report an entity as "not
-modeled on this map" - the only thing it can't point at is an entity from a
-YAML-configured platform with no config entry behind it at all, which it
-says in those words rather than guessing.
+Found a bug or have an idea? Open an
+[issue](https://github.com/nict41/HACS-system-map/issues). If something is
+missing from the map, include what the evidence panel shows for it, after
+removing any hostnames or addresses you want to keep private.
+
+## License
+
+[MIT](LICENSE)
