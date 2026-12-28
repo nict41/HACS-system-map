@@ -9,7 +9,10 @@ A dashboard card that draws a live map of your Home Assistant server: its
 hardware, the add-ons that use it, your network, the ways in from the internet,
 and every integration. Anything with a problem is outlined in red.
 
-![The System Map card, showing the status bar, host stat tiles, the layered topology map with discovered hardware and problem rings, and the auto-generated add-on and integration grids](docs/screenshot.png)
+[![Part of the System Map card: hardware, network services, apps and administration tools in labelled groups, joined by their connections, with a red ring around a broker that has an unavailable entity](https://raw.githubusercontent.com/nict41/HACS-system-map/main/docs/overview.webp)](https://github.com/nict41/HACS-system-map/blob/main/docs/screenshot.png)
+
+*Part of the map, drawn from sample data. Select it to see the whole card, with
+the status bar, host statistics and the app and integration grids.*
 
 It builds itself from Home Assistant's own data, so there is nothing to set up
 and no extra add-on to install.
