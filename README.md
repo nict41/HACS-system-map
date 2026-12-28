@@ -88,7 +88,7 @@ group_by_area: true
 | `show_addon_logs` | `false` | Log tail in the detail panel (see note below) |
 | `scan_service_logs` | `false` | Read every running add-on's log for services it dials |
 | `show_debug` | `false` | Evidence panel: what the card saw and concluded |
-| `cpu_entity` etc. | auto | Override the host-stat entities |
+| `cpu_entity`, `ram_entity`, `disk_entity`, `temperature_entity` | auto | Sensors to use for the host tiles, if yours aren't found automatically |
 
 </details>
 
