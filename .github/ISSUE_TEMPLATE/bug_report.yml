@@ -1,0 +1,63 @@
+name: Bug report
+description: The card is wrong, incomplete or does not load
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        If something is missing from the map, read [When the map is missing something](https://github.com/nict41/HACS-system-map/blob/main/docs/how-it-works.md#when-the-map-is-missing-something) first.
+
+  - type: input
+    id: version
+    attributes:
+      label: Card version
+      description: Shown in the card header.
+      placeholder: "1.16.1"
+    validations:
+      required: true
+
+  - type: input
+    id: ha
+    attributes:
+      label: Home Assistant version
+      placeholder: "2026.12.3"
+    validations:
+      required: true
+
+  - type: input
+    id: install
+    attributes:
+      label: Installation type
+      description: Home Assistant OS, Supervised or Container.
+      placeholder: "Home Assistant OS"
+    validations:
+      required: true
+
+  - type: textarea
+    id: what
+    attributes:
+      label: "What happened, and what did you expect?"
+    validations:
+      required: true
+
+  - type: textarea
+    id: config
+    attributes:
+      label: Card configuration
+      description: The card's YAML. Remove private hostnames and addresses first.
+      render: yaml
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence panel
+      description: What the evidence panel shows for the affected item, with private details removed.
+      render: text
+
+  - type: textarea
+    id: console
+    attributes:
+      label: Browser console errors
+      render: text
