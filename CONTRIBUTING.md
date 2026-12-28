@@ -6,7 +6,7 @@ large change.
 
 ## Development
 
-```
+```bash
 node test/system-map-card.test.mjs      # no dependencies
 ```
 
@@ -17,7 +17,7 @@ section can be switched off without taking the card down.
 
 To regenerate the README screenshot against fixture data:
 
-```
+```bash
 npm install --no-save playwright
 npx playwright install chromium   # or set PLAYWRIGHT_CHROMIUM_PATH
 node tools/screenshot.mjs
