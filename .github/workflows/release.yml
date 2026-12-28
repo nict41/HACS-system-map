@@ -91,6 +91,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ steps.v.outputs.tag }}
         run: |
+          # The release notes are this version's section of the changelog.
+          awk -v v="${TAG#v}" '
+            index($0, "## [" v "]") == 1 { on = 1; next }
+            on && /^## \[/ { exit }
+            on' CHANGELOG.md > notes.md
+          grep -q '[^[:space:]]' notes.md || echo "See CHANGELOG.md." > notes.md
           for attempt in 1 2 3; do
             # A previous attempt may have created it (published or draft)
             # before the response timed out.
@@ -105,6 +111,7 @@ jobs:
             if gh release create "$TAG" \
                  --target "${GITHUB_SHA}" \
                  --title "$TAG" \
+                 --notes-file notes.md \
                  --generate-notes \
                  system-map-card.js; then
               exit 0
