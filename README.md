@@ -110,6 +110,13 @@ explains how to read it.
 **The status bar or hardware is missing.** These need Home Assistant OS or a
 Supervised install; see [Requirements](#requirements).
 
+## Updating and removing
+
+HACS shows new versions under **Settings**. After an update, reload your browser.
+
+To remove the card, delete it from your dashboards first, then open **System Map Card** in HACS
+and choose **⋮ → Remove**.
+
 ## Documentation
 
 - [How the map is worked out](docs/how-it-works.md)
